@@ -33,31 +33,7 @@
             //bindings = <&kp ENTER>;
         //};
     //};
-
-    macros {
-        spotlight: spotlight {
-            label = "spotlight";
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_press &kp LGUI>, <&macro_tap &kp SPACE>, <&macro_release &kp LGUI>; 
-        };
-
-        // Emoji
-        mac_emoji: mac_emoji {
-            label = "mac_emoji";
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_press &kp LGUI>, <&macro_press &kp LCTRL>, <&macro_tap &kp SPACE>, <&macro_release &kp LCTRL>, <&macro_release &kp LGUI>; 
-        };
-
-        win_emoji: win_emoji {
-            label = "win_emoji";
-            compatible = "zmk,behavior-macro";
-            #binding-cells = <0>;
-            bindings = <&macro_press &kp LGUI>, <&macro_tap &kp DOT>, <&macro_release &kp LGUI>; 
-        };
-    };
-
+ 
     behaviors {
         td_multi_mac: tap_dance_multi_mac {
             compatible = "zmk,behavior-tap-dance";
@@ -113,9 +89,9 @@
         mac_default_layer {
             bindings = <
                 &kp ESC    &kp N1        &kp N2 &kp N3 &kp N4    &kp N5                                          &kp N6               &kp N7              &kp N8        &kp N9      &kp N0          &kp BACKSPACE
-                &kp TAB    &kp Q         &kp W  &kp F  &kp P     &kp G                                           &kp J                &kp L               &kp U         &kp Y       &kp BACKSPACE   &kp BACKSLASH
-                &kp CAPS   &kp A         &kp R  &kp S  &kp T     &kp D     &none          &none &none            &kp H                &kp N               &kp E         &kp I       &kp O           &kp ENTER
-                &kp LSHIFT &bm LSHIFT Z  &kp X  &kp C  &kp V     &kp B     &none          &none &none            &kp K                &kp M               &kp COMMA     &kp PERIOD  &bm RSHIFT FSLH &kp RSHIFT
+                &kp TAB    &kp Q         &kp W  &kp E  &kp R     &kp T                                           &kp Y                &kp U               &kp I         &kp O       &kp P           &kp BACKSLASH
+                &kp CAPS   &kp A         &kp R  &kp S  &kp T     &kp D     &none          &none &none            &kp H                &kp J               &kp K         &kp L       &kp SEMICOLON   &kp ENTER
+                &kp LSHIFT &bm LSHIFT Z  &kp X  &kp C  &kp V     &kp B     &none          &none &none            &kp N                &kp M               &kp COMMA     &kp PERIOD  &bm RSHIFT FSLH &kp RSHIFT
                                                 &none  &kp LCTRL &kp LALT  &sm LGUI SPACE &none &lt MAC_CODE TAB &lt MAC_NUMBER ENTER &td_multi_mac &none
             >;
         };
@@ -152,28 +128,28 @@
 
         windows_default_layer {
             bindings = <
-                &kp ESC    &kp N1        &kp N2 &kp N3   &kp N4   &kp N5                                               &kp N6                   &kp N7            &kp N8            &kp N9      &kp N0          &kp BACKSPACE
-                &kp TAB    &kp Q         &kp W  &kp F    &kp P    &kp G                                                &kp J                    &kp L             &kp U             &kp Y       &kp BACKSPACE   &kp BACKSLASH
-                &kp CAPS   &kp A         &kp R  &kp S    &kp T    &kp D     &none           &none &none                &kp H                    &kp N             &kp E             &kp I       &kp O           &kp ENTER
-                &kp LSHIFT &bm LSHIFT Z  &kp X  &kp C    &kp V    &kp B     &none           &none &none                &kp K                    &kp M             &kp COMMA         &kp PERIOD  &bm RSHIFT FSLH &kp RSHIFT
-                                                &none    &kp LGUI &kp LALT  &sm LCTRL SPACE &none &lt WINDOWS_CODE TAB &lt WINDOWS_NUMBER ENTER &td_multi_windows &none
+                &kp ESC    &kp N1        &kp N2 &kp N3   &kp N4   &kp N5                                                   &kp N6                   &kp N7            &kp N8            &kp N9      &kp N0          &kp BACKSPACE
+                &kp TAB    &kp Q         &kp W  &kp E    &kp R    &kp T                                                    &kp Y                    &kp U             &kp I             &kp O       &kp P           &kp BACKSLASH
+                &kp LSHIFT &kp A         &kp S  &kp D    &kp F    &kp G     &none           &kp UP    &kp CAPS             &kp H                    &kp J             &kp K             &kp L       &kp SEMICOLON   &kp ENTER
+                &kp LCTRL  &kp Z         &kp X  &kp C    &kp V    &kp B     &kp LEFT        &kp DOWN  &kp RIGHT            &kp N                    &kp M             &kp COMMA         &kp PERIOD  &bm RSHIFT FSLH &kp RSHIFT
+                                                &none    &kp LGUI &kp LALT  &sm LCTRL SPACE &kp SPACE &lt WINDOWS_CODE TAB &lt WINDOWS_NUMBER ENTER &td_multi_windows &none
             >;
         };
 
         windows_code_layer {
             bindings = <
                 &trans &none                   &none                &none                 &none             &none                              &none     &none             &none            &none            &none                &trans
-                &trans &kp UNDER               &kp MINUS            &kp PLUS              &kp EQUAL         &kp COLON                          &kp GRAVE &kp C_PREVIOUS    &kp C_PLAY_PAUSE &kp C_NEXT       &kp DELETE           &trans
-                &trans &kp LEFT_BRACE          &kp LEFT_PARENTHESIS &kp RIGHT_PARENTHESIS &kp RIGHT_BRACE   &kp PIPE      &trans &trans &trans &kp ESC   &kp LEFT          &kp UP           &kp DOWN         &kp RIGHT            &trans
-                &trans &cm LSHIFT LEFT_BRACKET &kp APOSTROPHE       &kp DOUBLE_QUOTES     &kp RIGHT_BRACKET &kp SEMICOLON &trans &trans &trans &kp TILDE &kp C_VOLUME_DOWN &kp C_MUTE       &kp C_VOLUME_UP  &cm RSHIFT BACKSLASH &trans
+                &trans &kp UNDER               &kp MINUS            &kp PLUS              &kp EQUAL         &kp COLON                          &kp GRAVE &kp C_PREVIOUS    &kp C_PLAY_PAUSE  &kp C_NEXT       &kp DELETE           &trans
+                &trans &kp LEFT_BRACE          &kp LEFT_PARENTHESIS &kp RIGHT_PARENTHESIS &kp RIGHT_BRACE   &kp PIPE      &trans &trans &trans &kp ESC   &kp LEFT          &kp UP            &kp DOWN         &kp RIGHT            &trans
+                &trans &cm LSHIFT LEFT_BRACKET &kp APOSTROPHE       &kp DOUBLE_QUOTES     &kp RIGHT_BRACKET &kp SEMICOLON &trans &trans &trans &kp TILDE &kp C_MUTE        &kp C_VOLUME_DOWN &kp C_VOLUME_UP  &cm RSHIFT BACKSLASH &trans
                                                                     &trans                &trans            &trans        &trans &trans &trans &trans    &trans            &trans
             >;
         };
 
         windows_number_layer {
             bindings = <
-                &trans &none           &none       &none    &none      &none                                     &none     &none         &none        &none      &none         &trans
-                &trans &kp EXCLAMATION &kp AT_SIGN &kp HASH &kp DOLLAR &kp PERCENT                               &kp CARET &kp AMPERSAND &kp ASTERISK &kp CAPS   &kp BACKSPACE &trans
+                &trans &kp F1          &kp F2      &kp F3   &kp F4     &F5                                       &kp F6    &kp F7        &kp F8       &kp F9     &kp F10       &kp BACKSPACE
+                &trans &kp EXCLAMATION &kp AT_SIGN &kp HASH &kp DOLLAR &kp PERCENT                               &kp CARET &kp AMPERSAND &kp ASTERISK &kp CAPS   &kp F11       &kp F12
                 &trans &kp N1          &kp N2      &kp N3   &kp N4     &kp N5               &trans &trans &trans &kp N6    &kp N7        &kp N8       &kp N9     &kp N0        &trans
                 &trans &kp LSHIFT      &none       &none    &none      &mo WINDOWS_FUNCTION &trans &trans &trans &none     &none         &kp COMMA    &kp PERIOD &kp RSHIFT    &trans
                                                    &trans   &trans     &trans               &trans &trans &trans &trans    &trans        &trans
